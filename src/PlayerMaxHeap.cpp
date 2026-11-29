@@ -1,14 +1,13 @@
 
 #include "../include/PlayerMaxHeap.h"
 
-// Constructor.
+// Constructor
 PlayerMaxHeap::PlayerMaxHeap() {
     size = 0;
 }
 
-// Compares two players.
+// Checks whether player has higher priority.
 bool PlayerMaxHeap::isGreater(PlayerStat a, PlayerStat b) const {
-
     if (a.getRuns() != b.getRuns()) {
         return a.getRuns() > b.getRuns();
     }
@@ -16,15 +15,12 @@ bool PlayerMaxHeap::isGreater(PlayerStat a, PlayerStat b) const {
     return a.getWickets() > b.getWickets();
 }
 
-// Moves player upward.
+// Moves element upward to maintain Max Heap.
 void PlayerMaxHeap::heapifyUp(int index) {
-
     while (index > 0) {
-
         int parent = (index - 1) / 2;
 
         if (isGreater(heap[index], heap[parent])) {
-
             PlayerStat temp = heap[index];
             heap[index] = heap[parent];
             heap[parent] = temp;
@@ -37,27 +33,23 @@ void PlayerMaxHeap::heapifyUp(int index) {
     }
 }
 
-// Moves player downward.
+// Moves element downward to maintain Max Heap.
 void PlayerMaxHeap::heapifyDown(int index) {
-
     while (true) {
-
         int largest = index;
+
         int left = 2 * index + 1;
         int right = 2 * index + 2;
 
-        if (left < size &&
-            isGreater(heap[left], heap[largest])) {
+        if (left < size && isGreater(heap[left], heap[largest])) {
             largest = left;
         }
 
-        if (right < size &&
-            isGreater(heap[right], heap[largest])) {
+        if (right < size && isGreater(heap[right], heap[largest])) {
             largest = right;
         }
 
         if (largest != index) {
-
             PlayerStat temp = heap[index];
             heap[index] = heap[largest];
             heap[largest] = temp;
@@ -80,24 +72,20 @@ bool PlayerMaxHeap::isFull() const {
     return size == MAX_SIZE;
 }
 
-// Inserts player into heap.
+// Inserts a player into the heap.
 void PlayerMaxHeap::insert(PlayerStat player) {
-
     if (isFull()) {
         cout << "Heap is full!" << endl;
         return;
     }
 
     heap[size] = player;
-
     heapifyUp(size);
-
     size++;
 }
 
-// Returns maximum player.
+// Returns maximum player without removing it.
 PlayerStat PlayerMaxHeap::peek() const {
-
     if (isEmpty()) {
         cout << "Heap is empty!" << endl;
         return PlayerStat();
@@ -106,9 +94,8 @@ PlayerStat PlayerMaxHeap::peek() const {
     return heap[0];
 }
 
-// Removes maximum player.
+// Removes and returns maximum player.
 PlayerStat PlayerMaxHeap::extractMax() {
-
     if (isEmpty()) {
         cout << "Heap is empty!" << endl;
         return PlayerStat();
@@ -117,7 +104,6 @@ PlayerStat PlayerMaxHeap::extractMax() {
     PlayerStat maxPlayer = heap[0];
 
     heap[0] = heap[size - 1];
-
     size--;
 
     if (size > 0) {
@@ -127,14 +113,13 @@ PlayerStat PlayerMaxHeap::extractMax() {
     return maxPlayer;
 }
 
-// Earlier function name compatibility.
+// Keeps compatibility with earlier removeMax() calls.
 PlayerStat PlayerMaxHeap::removeMax() {
     return extractMax();
 }
 
-// Displays heap.
+// Displays all players in heap.
 void PlayerMaxHeap::display() const {
-
     if (isEmpty()) {
         cout << "No players available!" << endl;
         return;
@@ -147,7 +132,7 @@ void PlayerMaxHeap::display() const {
     }
 }
 
-// Returns heap size.
+// Returns number of players.
 int PlayerMaxHeap::getSize() const {
     return size;
 }
