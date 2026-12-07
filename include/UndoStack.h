@@ -8,7 +8,7 @@ using namespace std;
 
 class UndoStack {
 private:
-    static const int MAX_SIZE = 100;
+    static const int MAX_SIZE = 200;
     BallEvent events[MAX_SIZE];
     int top;
 

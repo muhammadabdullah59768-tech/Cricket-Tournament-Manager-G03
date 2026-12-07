@@ -8,7 +8,7 @@ using namespace std;
 
 class PlayerMaxHeap {
 private:
-    static const int MAX_SIZE = 100;
+    static const int MAX_SIZE = 2000;
     PlayerStat heap[MAX_SIZE];
     int size;
 

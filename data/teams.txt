@@ -1,0 +1,8 @@
+1|Peshawar Zalmi
+2|Lahore Qalandars
+3|Karachi Kings
+4|Islamabad United
+5|Multan Sultans
+6|Quetta Gladiators
+7|Rawalpindi Raiders
+8|Hyderabad Hawks
