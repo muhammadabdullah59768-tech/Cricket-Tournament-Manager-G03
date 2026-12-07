@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string>
-#include <limits>
 #include "Player.h"
 #include "Team.h"
 #include "Match.h"
@@ -38,7 +37,7 @@ PointsTable points(MAX_TEAMS);
 
 void clearInput() {
     cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore(10000, '\n');
 }
 
 int findTeamIndex(int id) {
